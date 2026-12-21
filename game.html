@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06294a"><link rel="icon" type="image/svg+xml" href="favicon.svg"><meta id="page-description" name="description" content="العب حامي البحر الأحمر، واجمع النفايات وأنقذ السلاحف وتجنب قناديل البحر في لعبة تعليمية عن حماية البيئة البحرية."><title>حامي البحر الأحمر | Red Sea Protector</title>
+<link rel="canonical" href="https://abdalrhmanisk-code.github.io/red-sea-website-mana/game.html"><meta property="og:type" content="website"><meta property="og:title" content="Red Sea Protector"><meta property="og:description" content="Play a short educational game: collect marine litter, help sea turtles, and protect the reef."><meta property="og:url" content="https://abdalrhmanisk-code.github.io/red-sea-website-mana/game.html"><meta property="og:image" content="https://abdalrhmanisk-code.github.io/red-sea-website-mana/games-hero-optimized.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#2bbbd0;--bg2:#087da8;--bg3:#06294a;--aqua:#67f0df;--sun:#ffd166;--sunD:#c18d31;--ink:#173b52;--panel:#062f51;--text:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1a8fa6;--bg2:#06678c;--bg3:#041c36}}
+:root[data-theme="dark"]{--bg1:#1a8fa6;--bg2:#06678c;--bg3:#041c36}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;padding:14px;font-family:Cairo,Tahoma,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 5%,var(--bg1) 0,var(--bg2) 35%,var(--bg3) 100%);display:flex;justify-content:center;align-items:center}
+.wrap{width:min(1100px,100%)}
+.back-link{display:inline-flex;align-items:center;gap:7px;margin:0 0 10px;padding:8px 13px;border-radius:12px;background:#ffffff1c;border:1px solid #ffffff40;color:#fff;text-decoration:none;font-weight:800}
+.back-link:hover{background:#ffffff30}
+.header-actions{display:flex;align-items:center;gap:8px}
+#languageBtn{background:#d9fff9;color:#075477;box-shadow:0 4px 0 #78c6c0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.brand h1{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:clamp(28px,4.5vw,42px);margin:0;line-height:1.2;text-shadow:0 3px 0 #04304f}
+.brand p{margin:0;color:#d2fffa;font-size:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#ffffff1c;border:1px solid #ffffff40;border-radius:14px;padding:6px 12px;font-weight:800;min-width:90px;text-align:center;backdrop-filter:blur(4px);font-size:14px}
+.stat b{display:block;font-size:20px;line-height:1.2}
+.meter{height:10px;background:#00000040;border-radius:99px;overflow:hidden;margin-top:9px;min-width:90px;box-shadow:inset 0 1px 3px #0006}
+.meter span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#63f4c5,#f9ed77);transition:width .15s}
+.gamebox{position:relative;border:3px solid #b9fff4;border-radius:22px;overflow:hidden;box-shadow:0 18px 45px #00172c88,0 0 0 6px #ffffff14;background:#087da8}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;background:#032a47c0;backdrop-filter:blur(4px)}
+.panel{width:min(560px,100%);max-height:100%;overflow:auto;background:linear-gradient(145deg,#075478f5,#062f51f5);border:2px solid #91fff0;border-radius:24px;padding:clamp(16px,3vw,28px);box-shadow:0 12px 40px #00182d99}
+.panel h2{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:clamp(26px,4.5vw,38px);margin:0 0 6px}
+.panel p{line-height:1.8;margin:8px 0 14px}
+.panel ul{text-align:right;line-height:1.9;margin:0 0 16px;padding-right:22px}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:13px;padding:10px 17px;background:var(--sun);color:var(--ink);box-shadow:0 4px 0 var(--sunD)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--sunD)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#startBtn{font-size:19px;padding:12px 26px}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;color:#e0fffc;font-size:13px}
+.controls{display:none;justify-content:center;align-items:center;gap:9px;margin:12px auto 3px;direction:ltr}
+.controls button{width:56px;height:50px;padding:0;font-size:22px;background:#d6fff9;color:#075477;box-shadow:0 4px 0 #78c6c0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.controls button[data-dir=dash]{background:var(--sun);box-shadow:0 4px 0 var(--sunD);margin-left:10px}
+.smallbtn{background:#d9fff9;color:#075477;box-shadow:0 4px 0 #78c6c0}
+.notice{color:#d1fff7;font-size:13px;margin-top:8px}
+:dir(ltr) .panel ul{text-align:left;padding-left:22px;padding-right:0}
+@media(max-width:650px){body{padding:8px}.stats{width:100%}.stat{flex:1;min-width:64px;padding:5px;font-size:12px}.stat b{font-size:16px}.meter{min-width:0}.controls{display:flex}.bottom{font-size:12px}.brand p{font-size:12px}.panel{padding:15px}.overlay{padding:9px}}
+</style>    <link rel="stylesheet" href="assistant.css">
+</head><body><div class="wrap">
+<a class="back-link" href="games.html"><span data-ar="→" data-en="←">→</span> <span data-ar="العودة إلى الألعاب" data-en="Back to games">العودة إلى الألعاب</span></a>
+<header><div class="brand"><h1 data-ar="🌊 حامي البحر الأحمر" data-en="🌊 Red Sea Protector">🌊 حامي البحر الأحمر</h1><p data-ar="مهمة إنقاذ ممتعة — نظّف البحر قبل نفاد الوقت!" data-en="A fun rescue mission—clean up the sea before time runs out!">مهمة إنقاذ ممتعة — نظّف البحر قبل نفاد الوقت!</p></div><div class="header-actions"><button class="smallbtn" id="languageBtn" type="button">English</button></div><div class="stats">
+<div class="stat">🧴 <span data-ar="النفايات" data-en="Litter">النفايات</span> <b><span id="count">0</span>/8</b></div><div class="stat">⭐ <span data-ar="النقاط" data-en="Score">النقاط</span> <b id="score">0</b></div><div class="stat">⏱️ <span data-ar="الوقت" data-en="Time">الوقت</span> <b id="time">90</b></div><div class="stat">🫧 <span data-ar="الأكسجين" data-en="Oxygen">الأكسجين</span><div class="meter"><span id="oxygenBar"></span></div></div><div class="stat">💙 <span data-ar="المحاولات" data-en="Lives">المحاولات</span> <b id="lives">3</b></div></div></header>
+<div class="gamebox"><canvas id="game" aria-label="لعبة حامي البحر الأحمر" data-ar-aria="لعبة حامي البحر الأحمر" data-en-aria="Red Sea Protector game"></canvas><div class="overlay" id="overlay"><div class="panel" id="panel"><h2 id="overlayTitle" data-ar="مهمة إنقاذ البحر! 🐢" data-en="Ocean rescue mission! 🐢">مهمة إنقاذ البحر! 🐢</h2><p id="overlayText" data-ar="ساعد في إنقاذ البحر الأحمر! اجمع 8 قطع من النفايات، وأنقذ 3 سلاحف، وتجنب قناديل البحر قبل انتهاء الوقت." data-en="Help protect the Red Sea! Collect 8 pieces of litter, rescue 3 turtles, and avoid jellyfish before time runs out.">ساعد في إنقاذ البحر الأحمر! اجمع 8 قطع من النفايات، وأنقذ 3 سلاحف، وتجنب قناديل البحر قبل انتهاء الوقت.</p><ul id="missionList"><li data-ar="🧴 اجمع 8 قطع من النفايات؛ واجمعها تباعًا لزيادة سلسلة النقاط حتى ×3." data-en="🧴 Collect 8 pieces of litter — chain pickups for a combo up to ×3.">🧴 اجمع 8 قطع من النفايات؛ واجمعها تباعًا لزيادة سلسلة النقاط حتى ×3.</li><li data-ar="🐢 اقترب من 3 سلاحف لإنقاذها." data-en="🐢 Approach 3 turtles to rescue them.">🐢 اقترب من 3 سلاحف لإنقاذها.</li><li data-ar="🫧 اجمع فقاعات الأكسجين لتجديد مخزون الأكسجين." data-en="🫧 Collect oxygen bubbles to replenish your oxygen supply.">🫧 اجمع فقاعات الأكسجين لتجديد مخزون الأكسجين.</li><li data-ar="⚡ اضغط على زر المسافة للاندفاع، وتجنب قناديل البحر." data-en="⚡ Press the spacebar to dash and avoid jellyfish.">⚡ اضغط على زر المسافة للاندفاع، وتجنب قناديل البحر.</li></ul><button id="startBtn" data-ar="ابدأ المهمة ▶" data-en="Start mission ▶">ابدأ المهمة ▶</button><div class="notice" data-ar="استخدم الأسهم أو WASD وزر المسافة على الكمبيوتر، أو أزرار الشاشة على الهاتف." data-en="Arrow keys or WASD + Space on a computer; use the on-screen controls on a phone.">استخدم الأسهم أو WASD وزر المسافة على الكمبيوتر، أو أزرار الشاشة على الهاتف.</div></div></div></div>
+<div class="controls" aria-label="أزرار الحركة" data-ar-aria="أزرار الحركة" data-en-aria="Movement controls"><button data-dir="up" aria-label="أعلى" data-ar-aria="أعلى" data-en-aria="Up">▲</button><button data-dir="left" aria-label="يسار" data-ar-aria="يسار" data-en-aria="Left">◀</button><button data-dir="down" aria-label="أسفل" data-ar-aria="أسفل" data-en-aria="Down">▼</button><button data-dir="right" aria-label="يمين" data-ar-aria="يمين" data-en-aria="Right">▶</button><button data-dir="dash" aria-label="اندفاع" data-ar-aria="اندفاع" data-en-aria="Dash">⚡</button></div>
+<div class="bottom"><span data-ar="🎯 الهدف: جمع 8 قطع من النفايات وإنقاذ 3 سلاحف" data-en="🎯 Goal: collect 8 pieces of litter and rescue 3 turtles">🎯 الهدف: جمع 8 قطع من النفايات وإنقاذ 3 سلاحف</span><span><span data-ar="🏅 أفضل نتيجة:" data-en="🏅 Best score:">🏅 أفضل نتيجة:</span> <b id="best">0</b></span><div><button class="smallbtn" id="soundBtn">🔊 الصوت: يعمل</button> <button id="restartBtn" data-ar="إعادة المهمة ↻" data-en="Restart ↻">إعادة المهمة ↻</button></div></div></div>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id),W=960,H=540,dpr=Math.min(window.devicePixelRatio||1,2);
+canvas.width=W*dpr;canvas.height=H*dpr;
+const FONT='"Cairo",Tahoma,sans-serif',EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+let lang="ar",lastResult=null,running=false,score=0,lives=3,collected=0,rescued=0,timeLeft=90,oxygen=100,last=0,elapsed=0,raf=0,muted=false,audioCtx=null,keys={},touch={},trash=[],hazards=[],bubbles=[],turtles=[],fish=[],corals=[],particles=[],amb=[],texts=[],shake=0,flash=0,bonus=0,bestScore=0,player;
+try{bestScore=Number(localStorage.getItem('redSeaProtectorBest')||0)}catch(e){}
+const trashTypes=['🧴','🥤','🥫','🛍️','🧃','🧴','🥤','🛍️'];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function mkRidge(n,base,amp){const a=[];for(let i=0;i<=n;i++)a.push(base-Math.abs(Math.sin(i*1.7+base))*amp-Math.random()*amp*.4);return a}
+const ridges=[{pts:mkRidge(14,H-90,70),c:'#0b7a9c'},{pts:mkRidge(10,H-50,55),c:'#07618a'}];
+const weeds=Array.from({length:20},(_,i)=>({x:i*50+rnd(0,30),h:rnd(50,115),ph:rnd(0,6),c:i%2?'#1fb08a':'#2fd39b'}));
+function sound(freq=600,dur=.09,type='sine'){if(muted)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function reset(){score=0;lives=3;collected=0;rescued=0;timeLeft=90;oxygen=100;elapsed=0;shake=0;flash=0;bonus=0;
+player={x:85,y:270,r:20,speed:3.7,inv:0,face:1,tilt:0,moving:false,dash:0,cd:0,combo:0,comboT:0};keys={};touch={};trash=[];hazards=[];bubbles=[];turtles=[];fish=[];particles=[];texts=[];amb=[];
+[[230,105],[360,390],[510,160],[685,365],[820,130],[770,260],[430,270],[610,95]].forEach((p,i)=>trash.push({x:p[0],y:p[1],emoji:trashTypes[i],phase:i*.8,got:false}));
+[[275,235],[480,315],[680,220],[850,405]].forEach((p,i)=>hazards.push({x:p[0],baseY:p[1],phase:i*1.7,r:26}));
+[[340,190],[730,440],[570,440]].forEach((p,i)=>turtles.push({x:p[0],y:p[1],phase:i*2,rescued:false,t:0}));
+for(let i=0;i<10;i++)bubbles.push({x:120+i*85,y:80+(i%4)*100,r:15,phase:i*.7,taken:false});
+for(let i=0;i<18;i++)fish.push({x:rnd(0,W),y:rnd(40,H-110),phase:rnd(0,7),speed:rnd(.3,.9),sz:rnd(.8,1.3),color:['#ffcf5c','#ff8b83','#77f0d2','#c3a3ff'][i%4]});
+for(let i=0;i<26;i++)amb.push({x:rnd(0,W),y:rnd(0,H),r:rnd(1.5,5),s:rnd(12,34),ph:rnd(0,6)});
+corals=[];for(let i=0;i<18;i++)corals.push({x:i*58+rnd(0,20),h:34+(i%4)*14,color:['#ff8c83','#ffc85e','#f77bb4','#55e4cf'][i%4],ph:i});
+updateStats();draw()}
+function updateStats(){$('count').textContent=collected;$('score').textContent=score;$('time').textContent=Math.max(0,Math.ceil(timeLeft));$('lives').textContent=lives;$('oxygenBar').style.width=oxygen+'%';$('oxygenBar').style.background=oxygen<25?'linear-gradient(90deg,#ff5c70,#ffc36a)':'linear-gradient(90deg,#63f4c5,#f9ed77)';$('best').textContent=bestScore}
+function start(){cancelAnimationFrame(raf);reset();running=true;$('overlay').style.display='none';last=performance.now();sound(660,.12);raf=requestAnimationFrame(loop)}
+function end(win,reason){running=false;cancelAnimationFrame(raf);if(score>bestScore){bestScore=score;try{localStorage.setItem('redSeaProtectorBest',String(bestScore))}catch(e){}}$('best').textContent=bestScore;lastResult={win,reason};renderResult();$('overlay').style.display='flex';sound(win?880:190,.3,win?'sine':'triangle')}
+function renderResult(){if(!lastResult)return;const {win,reason}=lastResult,ar=lang==='ar';$('overlayTitle').textContent=win?(ar?'ساهمت في حماية البحر الأحمر! 🏆':'You helped protect the Red Sea! 🏆'):(ar?'انتهت المهمة! 💙':'Mission ended! 💙');$('overlayText').textContent=win?(ar?`عمل رائع! جمعت النفايات وأنقذت السلاحف. مجموع نقاطك ${score} نقطة، منها ${bonus} نقطة مكافأة للوقت.`:`Great work! You cleared the litter and rescued the turtles. Your score is ${score} points, including a time bonus of ${bonus} points.`):(ar?`${reason} نتيجتك ${score} نقطة. جرّب مرة أخرى وأنقذ البحر الأحمر!`:`${reason} Your score is ${score} points. Try again and help save the Red Sea!`);$('missionList').innerHTML=ar?`<li>🧴 النفايات التي جمعتها: ${collected}/8</li><li>🐢 السلاحف التي أنقذتها: ${rescued}/3</li><li>⭐ نقاطك: ${score}</li><li>🏅 أفضل نتيجة على هذا الجهاز: ${bestScore}</li>`:`<li>🧴 Litter collected: ${collected}/8</li><li>🐢 Turtles rescued: ${rescued}/3</li><li>⭐ Your score: ${score}</li><li>🏅 Best score on this device: ${bestScore}</li>`;$('startBtn').textContent=ar?'العب مرة أخرى ↻':'Play again ↻'}
+function updateSoundLabel(){$('soundBtn').textContent=muted?(lang==='ar'?'🔇 الصوت: مكتوم':'🔇 Sound: Off'):(lang==='ar'?'🔊 الصوت: يعمل':'🔊 Sound: On')}
+function setLanguage(next){lang=next;const ar=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';document.title=ar?'حامي البحر الأحمر | Red Sea Protector':'Red Sea Protector | Red Sea';document.getElementById('page-description').content=ar?'العب حامي البحر الأحمر، واجمع النفايات وأنقذ السلاحف وتجنب قناديل البحر في لعبة تعليمية عن حماية البيئة البحرية.':'Play Red Sea Protector, collect litter, rescue turtles, and avoid jellyfish in an educational marine conservation game.';document.querySelectorAll('[data-ar],[data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)});document.querySelectorAll('[data-ar-aria],[data-en-aria]').forEach(el=>el.setAttribute('aria-label',el.getAttribute('data-'+lang+'-aria')));$('languageBtn').textContent=ar?'English':'العربية';$('panel').dir=ar?'rtl':'ltr';if(lastResult)renderResult();updateSoundLabel();if(player)draw()}// drawing helpers
+const circ=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
+const ell=(x,y,rx,ry,rot=0)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);ctx.fill()};
+const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
+function glow(x,y,r,c0,c1='#0000'){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c0);g.addColorStop(1,c1);ctx.fillStyle=g;circ(x,y,r)}
+function drawRidge(r){const n=r.pts.length-1,s=W/n;ctx.fillStyle=r.c;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,r.pts[0]);for(let i=1;i<=n;i++)ctx.quadraticCurveTo((i-1)*s,r.pts[i-1],(i-.5)*s,(r.pts[i-1]+r.pts[i])/2);ctx.lineTo(W,r.pts[n]);ctx.lineTo(W,H);ctx.fill()}
+function drawDiver(){const p=player,k=Math.sin(elapsed*(p.moving?12:4));ctx.save();ctx.translate(p.x,p.y);ctx.scale(p.face,1);ctx.rotate(p.tilt);if(p.inv>0&&Math.floor(p.inv*10)%2)ctx.globalAlpha=.4;
+ctx.fillStyle='#ff6b5e';ell(-24,5+k*5,12,4,.3+k*.3);ell(-24,-3-k*5,12,4,-.3-k*.3);
+ctx.fillStyle='#9fb7c9';rr(-19,-14,17,24,7);ctx.fillStyle='#6f8ea5';rr(-19,-3,17,5,2);
+ctx.fillStyle='#ffcc65';ell(0,0,18,11);ctx.fillStyle='#173b65';ell(-3,3,13,5);ctx.fillStyle='#ffffff55';ell(2,-5,9,3);
+ctx.strokeStyle='#ffcc65';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(6,3);ctx.lineTo(19,9+k*2);ctx.stroke();
+ctx.fillStyle='#f3b58f';circ(16,-5,8);ctx.fillStyle='#173b65';rr(15,-11,11,11,4);ctx.fillStyle='#8ffcf2';rr(17,-9,8,7,3);ctx.fillStyle='#fffc';circ(20,-7,1.6);ctx.restore()}
+function drawTurtle(q){let y=q.y+Math.sin(elapsed*2+q.phase)*5,x=q.x,a=1;if(q.rescued){if(q.t>1.6)return;x+=q.t*q.t*90+q.t*40;y-=q.t*30;a=1-q.t/1.6}
+const f=Math.sin(elapsed*4+q.phase);ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(Math.sin(elapsed+q.phase)*.08);
+ctx.fillStyle='#3fc895';ell(-3,-11-f*3,13,5,-.5+f*.2);ell(-3,11+f*3,13,5,.5-f*.2);ell(-18,0,5,3);
+ctx.fillStyle='#69f0bd';circ(21,-2,8.5);ctx.fillStyle='#123e58';circ(24,-4,2);ctx.fillStyle='#fff';circ(24.6,-4.6,.7);
+const g=ctx.createRadialGradient(-6,-6,2,0,0,20);g.addColorStop(0,'#2fa88c');g.addColorStop(1,'#126a68');ctx.fillStyle=g;ell(0,0,20,15);
+ctx.strokeStyle='#8cf7cf88';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-8,-7);ctx.lineTo(0,-3);ctx.lineTo(8,-8);ctx.moveTo(0,-3);ctx.lineTo(0,6);ctx.moveTo(-10,5);ctx.lineTo(0,6);ctx.lineTo(10,5);ctx.stroke();
+if(!q.rescued){ctx.strokeStyle='#ff8f84';ctx.lineWidth=2.5;ctx.setLineDash([6,5]);ctx.lineDashOffset=-elapsed*14;ctx.beginPath();ctx.arc(0,0,32+Math.sin(elapsed*4)*3,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ff6f61';circ(0,-44,10);ctx.fillStyle='#fff';ctx.font=`800 15px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('!',0,-43)}
+else{ctx.font=`20px ${EMO}`;ctx.textAlign='center';ctx.fillText('💚',0,-26)}
+ctx.restore()}
+const hpos=h=>({x:h.x+Math.sin(elapsed*.9+h.phase)*22,y:h.baseY+Math.sin(elapsed*2+h.phase)*32});
+function drawJelly(h){const {x,y}=hpos(h),w=h.r*(1+Math.sin(elapsed*4+h.phase)*.1),hh=h.r*.95*(1-Math.sin(elapsed*4+h.phase)*.08);
+glow(x,y+4,52,'#ff7ae644');ctx.save();ctx.shadowColor='#ff7ae6';ctx.shadowBlur=16;ctx.lineCap='round';ctx.lineWidth=3;
+for(let j=-3;j<=3;j++){ctx.strokeStyle=j%2?'#ffd0f6aa':'#f59be6aa';ctx.beginPath();ctx.moveTo(x+j*w/3.6,y+4);ctx.bezierCurveTo(x+j*w/3.6+Math.sin(elapsed*3+j)*9,y+16,x+j*w/3.6-Math.sin(elapsed*3+j)*9,y+28,x+j*w/3.6+Math.sin(elapsed*2+j)*6,y+40+Math.abs(j)*-3)}ctx.stroke();
+const g=ctx.createRadialGradient(x-6,y-hh*.6,2,x,y,w*1.1);g.addColorStop(0,'#ffd9f9ee');g.addColorStop(.55,'#ee7fdcbb');g.addColorStop(1,'#a85bd199');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x-w,y+4);ctx.bezierCurveTo(x-w,y-hh*1.5,x+w,y-hh*1.5,x+w,y+4);ctx.quadraticCurveTo(x+w*.5,y+9,x,y+4);ctx.quadraticCurveTo(x-w*.5,y+9,x-w,y+4);ctx.fill();ctx.restore();
+ctx.fillStyle='#fff';circ(x-8,y-6,3.4);circ(x+8,y-6,3.4);ctx.fillStyle='#6b2f7d';circ(x-7,y-5.5,1.7);circ(x+9,y-5.5,1.7)}
+function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();if(shake>0)ctx.translate(rnd(-shake,shake),rnd(-shake,shake));
+let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#46d6e6');g.addColorStop(.45,'#128fba');g.addColorStop(1,'#053f66');ctx.fillStyle=g;ctx.fillRect(-10,-10,W+20,H+20);
+// swaying light rays
+for(let i=0;i<6;i++){const x0=30+i*175+Math.sin(elapsed*.35+i)*35,lg=ctx.createLinearGradient(0,0,0,H*.9);lg.addColorStop(0,'#e8ffff30');lg.addColorStop(1,'#e8ffff00');ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(x0,0);ctx.lineTo(x0+60,0);ctx.lineTo(x0+190+Math.sin(elapsed*.5+i)*20,H);ctx.lineTo(x0+90,H);ctx.fill()}
+ridges.forEach(drawRidge);
+fish.forEach(f=>{const fy=f.y+Math.sin(elapsed*1.4+f.phase)*8,w=Math.sin(elapsed*9+f.phase)*3;ctx.save();ctx.translate(f.x,fy);ctx.scale(f.sz,f.sz);ctx.fillStyle=f.color;ell(0,0,11,5.5);ctx.beginPath();ctx.moveTo(-8,0);ctx.lineTo(-17,-6+w);ctx.lineTo(-17,6+w);ctx.fill();ctx.fillStyle='#ffffff55';ell(2,-2,6,1.8);ctx.fillStyle='#073b63';circ(6,-1,1.5);ctx.restore()});
+ctx.strokeStyle='#d8fffa';ctx.lineWidth=1.3;amb.forEach(b=>{ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(b.x+Math.sin(elapsed+b.ph)*6,b.y,b.r,0,Math.PI*2);ctx.stroke()});ctx.globalAlpha=1;
+ctx.lineCap='round';weeds.forEach(w=>{const s=Math.sin(elapsed*1.2+w.ph)*11;ctx.strokeStyle=w.c;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(w.x,H-6);ctx.quadraticCurveTo(w.x+s,H-w.h*.5,w.x+s*1.7,H-w.h);ctx.stroke()});
+corals.forEach(c=>{const y=H-14,s=Math.sin(elapsed*.8+c.ph)*1.5;ctx.strokeStyle=c.color;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(c.x,H);ctx.lineTo(c.x,y-c.h*.45);ctx.moveTo(c.x,y-c.h*.55);ctx.lineTo(c.x-11+s,y-c.h*.82);ctx.moveTo(c.x,y-c.h*.65);ctx.lineTo(c.x+13+s,y-c.h);ctx.stroke();ctx.fillStyle='#ffffff77';circ(c.x-11+s,y-c.h*.82,4);circ(c.x+13+s,y-c.h,4);circ(c.x,y-c.h*.45,3.5)});
+g=ctx.createLinearGradient(0,H-26,0,H);g.addColorStop(0,'#e7c98a');g.addColorStop(1,'#a98652');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,H-14);for(let x=0;x<=W;x+=60)ctx.quadraticCurveTo(x+30,H-24,x+60,H-14);ctx.lineTo(W,H);ctx.fill();
+bubbles.forEach(b=>{if(b.taken)return;const by=b.y+Math.sin(elapsed*1.6+b.phase)*8;glow(b.x,by,26,'#aefff833');ctx.strokeStyle='#d9fffa';ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,by,b.r,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffffff30';circ(b.x,by,b.r-1);ctx.fillStyle='#fff9';circ(b.x-5,by-5,3.5)});
+trash.forEach(o=>{if(o.got)return;const y=o.y+Math.sin(elapsed*2+o.phase)*5,p=1+Math.sin(elapsed*3+o.phase)*.12;glow(o.x,y,38*p,'#ffe58aaa');ctx.fillStyle='#ffdf77ee';circ(o.x,y,23);ctx.strokeStyle='#fff8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(o.x,y,23,0,Math.PI*2);ctx.stroke();ctx.font=`25px ${EMO}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.emoji,o.x,y+1)});
+turtles.forEach(drawTurtle);hazards.forEach(drawJelly);
+particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/35);ctx.fillStyle=p.color;circ(p.x,p.y,p.r)});ctx.globalAlpha=1;
+drawDiver();
+texts.forEach(t=>{ctx.globalAlpha=Math.max(0,1-t.t/1.1);ctx.font=`800 22px ${FONT}`;ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#05304f';ctx.strokeText(t.txt,t.x,t.y-t.t*40);ctx.fillStyle=t.color;ctx.fillText(t.txt,t.x,t.y-t.t*40)});ctx.globalAlpha=1;
+ctx.restore();
+g=ctx.createRadialGradient(W/2,H/2,H*.45,W/2,H/2,H*1.05);g.addColorStop(0,'#02152c00');g.addColorStop(1,'#02152c88');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+if(flash>0){ctx.fillStyle=`rgba(255,70,110,${flash*.35})`;ctx.fillRect(0,0,W,H)}
+// HUD
+ctx.fillStyle='#052d4fcc';rr(16,14,250,40,14);ctx.strokeStyle='#8ffcf255';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(16,14,250,40,14);ctx.stroke();
+ctx.fillStyle='#fff';ctx.font=`800 17px ${FONT}`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(`🧴 ${collected}/8    🐢 ${rescued}/3`+(player.combo>1?`    🔥 x${player.combo}`:''),30,34);
+ctx.fillStyle='#052d4fcc';rr(16,60,110,12,6);ctx.fillStyle=player.cd>0?'#7fb3c9':'#ffd166';rr(18,62,106*(1-Math.max(0,player.cd)/1.4),8,4)}
+function burst(x,y,color,n=14){for(let i=0;i<n;i++)particles.push({x,y,vx:rnd(-2.5,2.5),vy:rnd(-2.5,2.5),r:rnd(2,5),life:35,color})}
+function pop(x,y,txt,color='#ffe16c'){texts.push({x,y:y-20,txt,color,t:0})}
+function loop(now){if(!running)return;const dt=Math.min((now-last)/1000,.04);last=now;elapsed+=dt;timeLeft-=dt;const p=player;
+oxygen-=dt*(p.dash>0?3.5:1.8);p.inv=Math.max(0,p.inv-dt);p.cd=Math.max(0,p.cd-dt);p.dash=Math.max(0,p.dash-dt);shake=Math.max(0,shake-dt*30);flash=Math.max(0,flash-dt*2.2);
+if(p.comboT>0){p.comboT-=dt;if(p.comboT<=0)p.combo=0}
+if(timeLeft<=0){timeLeft=0;updateStats();draw();end(false,lang==='ar'?'انتهى الوقت قبل إكمال المهمة.':'Time ran out before you completed the mission.');return}
+if(oxygen<=0){oxygen=0;updateStats();draw();end(false,lang==='ar'?'نفد الأكسجين!':'You ran out of oxygen!');return}
+let dx=0,dy=0;if(keys.ArrowUp||keys.w||touch.up)dy--;if(keys.ArrowDown||keys.s||touch.down)dy++;if(keys.ArrowLeft||keys.a||touch.left)dx--;if(keys.ArrowRight||keys.d||touch.right)dx++;
+p.moving=!!(dx||dy);if(dx)p.face=dx;p.tilt+=((dy*.25*(p.face))-p.tilt)*Math.min(1,dt*10);
+if((keys[' ']||keys.shift||touch.dash)&&p.cd<=0&&p.moving){p.dash=.22;p.cd=1.4;oxygen=Math.max(0,oxygen-2);sound(420,.12,'triangle');burst(p.x,p.y,'#e8fffc',10)}
+if(p.moving){const m=Math.hypot(dx,dy)||1,sp=p.speed*60*dt*(p.dash>0?2.4:1);p.x+=dx/m*sp;p.y+=dy/m*sp;if(Math.random()<(p.dash>0?.8:.22))particles.push({x:p.x-p.face*22,y:p.y-8,vx:rnd(-.3,.3)-p.face*.3,vy:rnd(-1,-.4),r:rnd(1.5,3.2),life:30,color:'#dffffb'})}
+p.x=Math.max(28,Math.min(W-28,p.x));p.y=Math.max(35,Math.min(H-45,p.y));
+fish.forEach(f=>{f.x+=f.speed*60*dt*.5;if(f.x>W+30)f.x=-30});amb.forEach(b=>{b.y-=b.s*dt;if(b.y<-8){b.y=H+8;b.x=rnd(0,W)}});
+texts.forEach(t=>t.t+=dt);texts=texts.filter(t=>t.t<1.1);turtles.forEach(q=>{if(q.rescued)q.t+=dt});
+trash.forEach(o=>{if(!o.got&&Math.hypot(p.x-o.x,p.y-o.y)<35){o.got=true;collected++;p.combo=p.comboT>0?Math.min(3,p.combo+1):1;p.comboT=3.5;const pts=100*p.combo;score+=pts;burst(o.x,o.y,'#ffe16c');pop(o.x,o.y,'+'+pts+(p.combo>1?' 🔥':''));sound(700+p.combo*80,.08)}});
+turtles.forEach(q=>{if(!q.rescued&&Math.hypot(p.x-q.x,p.y-q.y)<44){q.rescued=true;rescued++;score+=150;burst(q.x,q.y,'#65f0bb',20);pop(q.x,q.y,'+150 🐢','#7dffc6');sound(920,.13)}});
+bubbles.forEach(b=>{if(!b.taken&&Math.hypot(p.x-b.x,p.y-(b.y+Math.sin(elapsed*1.6+b.phase)*8))<34){b.taken=true;oxygen=Math.min(100,oxygen+24);score+=25;burst(b.x,b.y,'#a8fff7');pop(b.x,b.y,'+O₂','#b7fff6');sound(520,.08)}});
+for(const h of hazards){const hp=hpos(h);if(p.inv<=0&&Math.hypot(p.x-hp.x,p.y-hp.y)<40){lives--;p.inv=1.6;p.combo=0;oxygen=Math.max(0,oxygen-12);score=Math.max(0,score-35);shake=9;flash=1;sound(180,.16,'sawtooth');burst(p.x,p.y,'#ffa2e9',18);pop(p.x,p.y,'-35','#ff9aa8');p.x=Math.max(35,p.x-30);if(lives<=0){updateStats();draw();end(false,lang==='ar'?'لم تعد لديك محاولات كافية.':'You ran out of lives.');return}}}
+if(collected>=8&&rescued>=3){bonus=Math.ceil(timeLeft)*5;score+=bonus;updateStats();draw();end(true);return}
+particles.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.life--});particles=particles.filter(q=>q.life>0);updateStats();draw();if(!running)return;raf=requestAnimationFrame(loop)}
+$('startBtn').addEventListener('click',start);$('restartBtn').addEventListener('click',start);
+$('soundBtn').addEventListener('click',()=>{muted=!muted;updateSoundLabel();if(!muted)sound(650,.08)});$('languageBtn').addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
+window.addEventListener('keydown',e=>{const k=e.key.length===1?e.key.toLowerCase():(e.key==='Shift'?'shift':e.key);if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&e.target.tagName!=='BUTTON')e.preventDefault();keys[k]=true});
+window.addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():(e.key==='Shift'?'shift':e.key);keys[k]=false});
+document.querySelectorAll('[data-dir]').forEach(b=>{const d=b.dataset.dir,on=e=>{e.preventDefault();touch[d]=true},off=e=>{e.preventDefault();touch[d]=false};b.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,off))});
+reset();setLanguage('ar');
+})();
+</script>    <script src="assistant.js" defer></script>
+</body></html>
+

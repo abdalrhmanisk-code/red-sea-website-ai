@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071d36">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Red Sea Games</title>
+    <meta id="page-description" name="description"
+          content="Play educational Red Sea games and learn about marine life, coral reefs, and ocean conservation.">
+    <link rel="canonical" href="https://abdalrhmanisk-code.github.io/red-sea-website-mana/games.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Educational Games about the Red Sea">
+    <meta property="og:description" content="Play three educational games and learn about Red Sea ecosystems, reefs, and marine conservation.">
+    <meta property="og:url" content="https://abdalrhmanisk-code.github.io/red-sea-website-mana/games.html">
+    <meta property="og:image" content="https://abdalrhmanisk-code.github.io/red-sea-website-mana/games-hero-optimized.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" as="image" href="games-hero-optimized.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .games-top {
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(3, 18, 39, 0.38),
+                    rgba(3, 24, 48, 0.84)
+                ),
+               url("./games-hero-optimized.jpg") center center / cover no-repeat;
+        }
+
+        .games-top .site-nav {
+            background: rgba(4, 20, 38, 0.48);
+        }
+
+        .games-hero {
+            min-height: 340px;
+            background: transparent;
+        }
+
+        /* يتغلب على قاعدة الخلفية العامة في style.css */
+        body:not(:has(.protect-hero)):has(nav a[href="games.html"]) header.games-hero {
+            background: transparent;
+        }
+
+        .games-main {
+            max-width: 1120px;
+        }
+
+        .games-intro {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            padding: 24px;
+            border: 1px solid rgba(72, 232, 213, 0.24);
+            border-radius: 18px;
+            background: linear-gradient(155deg, #123a59, #09223b);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--turquoise);
+        }
+
+        .game-card-number {
+            display: inline-flex;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            border: 1px solid rgba(72, 232, 213, 0.4);
+            border-radius: 13px;
+            background: rgba(72, 232, 213, 0.1);
+            color: var(--turquoise);
+            font-weight: bold;
+        }
+
+        .game-card h2 {
+            margin: 0 0 12px;
+            color: var(--white);
+            font-size: 23px;
+            line-height: 1.35;
+        }
+
+        .game-card > p {
+            margin: 0 0 18px;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .game-benefit {
+            flex-grow: 1;
+            margin: 0 0 22px;
+            padding: 15px;
+            border-left: 3px solid var(--turquoise);
+            border-radius: 10px;
+            background: rgba(72, 232, 213, 0.08);
+        }
+
+        .game-benefit strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--turquoise);
+        }
+
+        .game-benefit p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .game-play-button {
+            display: inline-flex;
+            min-height: 46px;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 18px;
+            border: 1px solid var(--turquoise);
+            border-radius: 30px;
+            background: var(--turquoise);
+            color: var(--ocean-deep);
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .game-play-button:hover,
+        .game-play-button:focus-visible {
+            transform: translateY(-2px);
+            background: var(--white);
+            border-color: var(--white);
+        }
+
+        @media (max-width: 850px) {
+            .games-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-card {
+                padding: 21px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .game-card,
+            .game-play-button {
+                transition: none;
+            }
+
+            .game-card:hover,
+            .game-play-button:hover {
+                transform: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="assistant.css">
+</head>
+
+<body>
+<div class="games-top">
+    <nav class="site-nav">
+        <a href="index.html" class="site-brand">
+            <span class="brand-icon">⛵</span>
+            <span data-en="DISCOVERING THE RED SEA"
+                  data-ar="اكتشف البحر الأحمر">
+                DISCOVERING THE RED SEA
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html"
+               data-en="Home" data-ar="الرئيسية">Home</a>
+            <a href="marine-life.html"
+               data-en="Marine Life" data-ar="الحياة البحرية">Marine Life</a>
+            <a href="protect-marine-life.html"
+               data-en="Protect Marine Life"
+               data-ar="حماية الحياة البحرية">
+                Protect Marine Life
+            </a>
+            <a href="games.html" class="active"
+               data-en="Games 🎮" data-ar="الألعاب 🎮">Games 🎮</a>
+        </div>
+
+        <button id="site-language-toggle"
+                class="site-language-toggle"
+                type="button">
+            العربية
+        </button>
+    </nav>
+
+    <header class="games-hero">
+        <p class="hero-eyebrow"
+           data-en="PLAY • LEARN • PROTECT"
+           data-ar="العب • تعلّم • احمِ">
+            PLAY • LEARN • PROTECT
+        </p>
+
+        <h1 data-en="Red Sea Games"
+            data-ar="ألعاب البحر الأحمر">
+            Red Sea Games
+        </h1>
+
+        <p class="hero-description"
+           data-en="Choose a game, explore the underwater world, and learn how your actions can help protect the Red Sea."
+           data-ar="اختر لعبة، واستكشف العالم تحت الماء، وتعلّم كيف تساعد أفعالك في حماية البحر الأحمر.">
+            Choose a game, explore the underwater world, and learn how
+            your actions can help protect the Red Sea.
+        </p>
+    </header>
+</div>
+
+<main class="games-main">
+    <section class="games-intro">
+        <h2 data-en="Choose Your Adventure"
+            data-ar="اختر مغامرتك">
+            Choose Your Adventure
+        </h2>
+
+        <p data-en="Each game offers a different way to explore marine life and understand the challenges facing coral reefs and marine habitats."
+           data-ar="تقدم كل لعبة طريقة مختلفة لاستكشاف الحياة البحرية وفهم التحديات التي تواجه الشعاب المرجانية والموائل البحرية.">
+            Each game offers a different way to explore marine life
+            and understand the challenges facing coral reefs and ocean habitats.
+        </p>
+    </section>
+
+    <div class="games-grid">
+        <article class="game-card">
+            <span class="game-card-number">01</span>
+
+            <h2 data-en="Red Sea Protector"
+                data-ar="حامي البحر الأحمر">Red Sea Protector</h2>
+
+                <p data-en="Collect marine litter, rescue sea turtles, and avoid jellyfish before your oxygen runs out."
+               data-ar="اجمع النفايات البحرية، وأنقذ السلاحف، وتجنب قناديل البحر قبل نفاد الأكسجين.">
+                Collect ocean waste, rescue sea turtles, and avoid
+                jellyfish before your oxygen runs out.
+            </p>
+
+            <div class="game-benefit">
+                <strong data-en="What you'll learn"
+                        data-ar="ماذا ستتعلم؟">What you'll learn</strong>
+                <p data-en="Learn about marine pollution and wildlife while practicing quick decision-making and resource management."
+                   data-ar="تعرّف على تلوث البحار وأهمية حماية الكائنات البحرية، وطوّر سرعة اتخاذ القرار ومهارات إدارة الموارد.">
+                    Learn about marine pollution and wildlife while practicing quick decision-making and resource management.
+                </p>
+            </div>
+
+            <a class="game-play-button" href="game.html"
+               data-en="Play Red Sea Protector →"
+               data-ar="العب حامي البحر الأحمر ←">
+                Play Red Sea Protector →
+            </a>
+        </article>
+
+        <article class="game-card">
+            <span class="game-card-number">02</span>
+
+            <h2 data-en="Reef Pyramid"
+                data-ar="هرم الشعاب">Reef Pyramid</h2>
+
+            <p data-en="Guide a fish through the reef: eat smaller fish and avoid larger predators."
+               data-ar="وجّه سمكة عبر الشعاب؛ التهم الأسماك الأصغر منك وتجنب المفترسات الأكبر.">
+                Guide a fish through the reef: eat smaller fish
+                and avoid larger predators.
+            </p>
+
+            <div class="game-benefit">
+                <strong data-en="What you'll learn"
+                        data-ar="ماذا ستتعلم؟">What you'll learn</strong>
+                <p data-en="Explore food chains and predator–prey relationships while improving your reaction time and decision-making."
+                   data-ar="تعرّف على السلاسل الغذائية وعلاقات المفترس بالفريسة، وطوّر سرعة الاستجابة واتخاذ القرار.">
+                    Explore food chains and predator-prey relationships,
+                    while improving your reactions and decision-making.
+                </p>
+            </div>
+
+            <a class="game-play-button" href="هرم%20الشعاب.html"
+               data-en="Play Reef Pyramid →"
+               data-ar="العب هرم الشعاب ←">
+                Play Reef Pyramid →
+            </a>
+        </article>
+
+        <article class="game-card">
+            <span class="game-card-number">03</span>
+
+            <h2 data-en="Red Sea Dive"
+                data-ar="غوص البحر الأحمر">Red Sea Dive</h2>
+
+            <p data-en="Travel from Hurghada to Marsa Alam, collect pearls, remove marine litter, and meet sea turtles and dugongs while watching your oxygen."
+               data-ar="انطلق من الغردقة إلى مرسى علم، واجمع اللآلئ وأزل النفايات البحرية وتعرّف على السلاحف والأطوم مع مراقبة الأكسجين.">
+                Travel from Hurghada to Marsa Alam, collect pearls, remove marine litter, and meet sea turtles and dugongs while watching your oxygen.
+            </p>
+
+            <div class="game-benefit">
+                <strong data-en="What you'll learn"
+                        data-ar="ماذا ستتعلم؟">What you'll learn</strong>
+                <p data-en="Explore Red Sea destinations and practice protecting marine life and reefs while managing a limited oxygen supply."
+                   data-ar="استكشف وجهات البحر الأحمر وتدرّب على حماية الحياة البحرية والشعاب مع إدارة مخزون محدود من الأكسجين.">
+                    Explore Red Sea destinations and practice protecting marine life and reefs while managing a limited oxygen supply.
+                </p>
+            </div>
+
+            <a class="game-play-button" href="reef_descent.html"
+               data-en="Play Red Sea Dive →"
+               data-ar="العب غوص البحر الأحمر ←">
+                Play Red Sea Dive →
+            </a>
+        </article>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <div class="footer-about">
+            <h2 data-en="Discover the Red Sea" data-ar="اكتشف البحر الأحمر">Discover the Red Sea</h2>
+            <p
+                data-en="Explore the Red Sea’s marine life and learn why protecting it matters."
+                data-ar="اكتشف الحياة البحرية في البحر الأحمر وتعرّف على أهمية حمايتها.">
+                Explore the Red Sea’s marine life and learn why protecting it matters.
+            </p>
+        </div>
+
+        <nav class="footer-navigation" aria-label="Footer navigation">
+            <h3 data-en="Explore" data-ar="استكشف">Explore</h3>
+            <ul>
+                <li><a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+                <li><a href="marine-life.html" data-en="Marine Life" data-ar="الحياة البحرية">Marine Life</a></li>
+                <li><a href="protect-marine-life.html" data-en="Protect Marine Life" data-ar="حماية الحياة البحرية">Protect Marine Life</a></li>
+                <li><a href="games.html" data-en="Games" data-ar="الألعاب">Games</a></li>
+            </ul>
+        </nav>
+
+        <div class="footer-sources">
+            <h3 data-en="Information sources" data-ar="مصادر المعلومات">Information sources</h3>
+            <ul>
+                <li>
+                    <a href="https://www.unep.org/en/jeddah-convention" target="_blank" rel="noopener noreferrer"
+                       data-en="UN Environment Programme — Red Sea"
+                       data-ar="برنامج الأمم المتحدة للبيئة — البحر الأحمر">
+                        UN Environment Programme — Red Sea
+                    </a>
+                </li>
+                <li>
+                    <a href="https://iucn.org/story/202610/red-list-coral-reef-ecosystems" target="_blank" rel="noopener noreferrer"
+                       data-en="IUCN — Coral reef ecosystems"
+                       data-ar="الاتحاد الدولي لحفظ الطبيعة — النظم البيئية للشعاب المرجانية">
+                        IUCN — Coral reef ecosystems
+                    </a>
+                </li>
+                <li>
+                    <a href="https://oceanservice.noaa.gov/facts/coral_species.html" target="_blank" rel="noopener noreferrer"
+                       data-en="NOAA — Life around coral reefs"
+                       data-ar="الإدارة الوطنية للمحيطات والغلاف الجوي — الحياة حول الشعاب المرجانية">
+                        NOAA — Life around coral reefs
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-team">
+            <h3 data-en="Project team" data-ar="فريق المشروع">Project team</h3>
+            <p>
+                <strong data-en="Abdelrahman Mostafa" data-ar="عبدالرحمن مصطفى">Abdelrahman Mostafa</strong>
+                <span data-en=" — Website design" data-ar=" — تصميم الموقع"> — Website design</span>
+            </p>
+            <p>
+                <strong data-en="Abdelrahman Nasser" data-ar="عبدالرحمن ناصر">Abdelrahman Nasser</strong>
+                <span data-en=" — Game design" data-ar=" — تصميم الألعاب"> — Game design</span>
+            </p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p data-en="© Red Sea Discovery. Created for educational purposes."
+           data-ar="© اكتشف البحر الأحمر. أُنشئ لأغراض تعليمية.">
+            © Red Sea Discovery. Created for educational purposes.
+        </p>
+    </div>
+</footer>
+
+<script>
+(() => {
+    const button = document.getElementById("site-language-toggle");
+    const textElements = document.querySelectorAll("[data-en][data-ar]");
+    const description = document.getElementById("page-description");
+    const storageKey = "red-sea-language";
+
+    const pageInfo = {
+        en: {
+            title: "Red Sea Games",
+            description: "Play educational Red Sea games and learn about marine life, coral reefs, and marine conservation."
+        },
+        ar: {
+            title: "ألعاب البحر الأحمر",
+            description: "العب ألعابًا تعليمية عن البحر الأحمر وتعرّف على الحياة البحرية والشعاب المرجانية وحماية البيئة البحرية."
+        }
+    };
+
+    function setLanguage(language) {
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+        textElements.forEach((element) => {
+            element.textContent = element.dataset[language];
+        });
+
+        document.title = pageInfo[language].title;
+        description.content = pageInfo[language].description;
+        button.textContent = language === "en" ? "العربية" : "English";
+
+        try {
+            localStorage.setItem(storageKey, language);
+        } catch (error) {
+            // The page remains usable if browser storage is unavailable.
+        }
+    }
+
+    let savedLanguage = "en";
+    try {
+        savedLanguage = localStorage.getItem(storageKey) || "en";
+    } catch (error) {
+        // English is the default if browser storage is unavailable.
+    }
+
+    setLanguage(savedLanguage === "ar" ? "ar" : "en");
+
+    button.addEventListener("click", () => {
+        const nextLanguage =
+            document.documentElement.lang === "en" ? "ar" : "en";
+        setLanguage(nextLanguage);
+    });
+})();
+</script>
+<script>
+(() => {
+    const canTilt = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    if (!canTilt.matches) return;
+
+    document.querySelectorAll(".card, .threat-card, .game-card").forEach((card) => {
+        card.classList.add("is-tilting");
+        card.addEventListener("pointermove", (event) => {
+            const bounds = card.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            card.style.setProperty("--tilt-x", `${((0.5 - y) * 5).toFixed(2)}deg`);
+            card.style.setProperty("--tilt-y", `${((x - 0.5) * 5).toFixed(2)}deg`);
+            card.style.setProperty("--shine-x", `${(x * 100).toFixed(1)}%`);
+            card.style.setProperty("--shine-y", `${(y * 100).toFixed(1)}%`);
+        });
+        card.addEventListener("pointerleave", () => {
+            ["--tilt-x", "--tilt-y", "--shine-x", "--shine-y"].forEach((property) => {
+                card.style.removeProperty(property);
+            });
+        });
+    });
+})();
+</script>
+
+    <script src="assistant.js" defer></script>
+</body>
+</html>

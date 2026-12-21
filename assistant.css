@@ -1,0 +1,985 @@
+/* RED SEA INTELLIGENCE — PREMIUM UI */
+
+#red-sea-assistant {
+  --rsa-navy: #061b31;
+  --rsa-deep: #041323;
+  --rsa-panel: #092743;
+  --rsa-panel-2: #0d3452;
+  --rsa-turquoise: #45e5d2;
+  --rsa-cyan: #75f4e6;
+  --rsa-text: #effcff;
+  --rsa-muted: #9bb9c9;
+  --rsa-line: rgba(130, 222, 226, .17);
+  --rsa-shadow: 0 24px 80px rgba(0, 8, 20, .48);
+
+  /* accent scale: كل درجات التركواز من هنا */
+  --rsa-accent: #45e5d2;
+  --rsa-accent-soft: #8dfff0;
+  --rsa-accent-strong: #24b9c5;
+  --rsa-on-accent: #04202c;
+
+  --rsa-radius: 14px;
+  --rsa-z: 99990;
+  --rsa-font: "Cairo", "IBM Plex Sans Arabic", Inter, "Segoe UI", system-ui, Arial, sans-serif;
+
+  position: fixed;
+  inset: auto 24px 24px auto;
+  z-index: var(--rsa-z);
+
+  color: var(--rsa-text);
+  font-family: var(--rsa-font);
+  font-size: 14px;
+  line-height: 1.5;
+
+  direction: ltr;
+  isolation: isolate;
+  color-scheme: dark;
+}
+
+#red-sea-assistant *,
+#red-sea-assistant *::before,
+#red-sea-assistant *::after {
+  box-sizing: border-box;
+}
+
+#red-sea-assistant [hidden] {
+  display: none !important;
+}
+
+#red-sea-assistant button,
+#red-sea-assistant textarea {
+  font: inherit;
+}
+
+#red-sea-assistant button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* LAUNCHER */
+
+#red-sea-assistant .rsa-launcher {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 174px;
+  padding: 12px 17px 12px 13px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(117, 244, 230, .55);
+  border-radius: 999px;
+
+  color: var(--rsa-on-accent);
+
+  background: linear-gradient(
+    115deg,
+    var(--rsa-accent-soft) 0%,
+    var(--rsa-accent) 52%,
+    var(--rsa-accent-strong) 100%
+  );
+
+  box-shadow:
+    0 9px 30px rgba(22, 218, 203, .25),
+    inset 0 1px rgba(255,255,255,.65);
+
+  cursor: pointer;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    filter .25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #red-sea-assistant .rsa-launcher:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.06);
+
+    box-shadow:
+      0 14px 38px rgba(22, 218, 203, .34);
+  }
+}
+
+#red-sea-assistant .rsa-launcher:active {
+  transform: scale(.98);
+}
+
+#red-sea-assistant .rsa-launcher:focus-visible,
+#red-sea-assistant button:focus-visible,
+#red-sea-assistant textarea:focus-visible {
+  outline: 2px solid #a4fff4;
+  outline-offset: 3px;
+}
+
+#red-sea-assistant .rsa-launcher-mark {
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  border-radius: 50%;
+
+  color: #a5fff3;
+  background: #07304a;
+
+  font-size: 21px;
+
+  box-shadow: 0 0 0 4px rgba(4, 39, 57, .09);
+}
+
+#red-sea-assistant .rsa-launcher-copy {
+  display: grid;
+  text-align: start;
+  line-height: 1.1;
+}
+
+#red-sea-assistant .rsa-launcher-copy strong {
+  font-size: 12px;
+  letter-spacing: 1.15px;
+}
+
+#red-sea-assistant .rsa-launcher-copy small {
+  margin-top: 4px;
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  opacity: .72;
+}
+
+#red-sea-assistant .rsa-launcher-orbit {
+  position: absolute;
+
+  width: 90px;
+  height: 90px;
+
+  right: -35px;
+  top: -50px;
+
+  border: 1px solid rgba(4, 48, 67, .15);
+  border-radius: 50%;
+}
+
+#red-sea-assistant .rsa-launcher-pulse {
+  position: absolute;
+
+  width: 7px;
+  height: 7px;
+
+  top: 9px;
+  right: 13px;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  box-shadow: 0 0 0 4px rgba(255,255,255,.22);
+}
+
+/* CHAT PANEL */
+
+#red-sea-assistant .rsa-panel {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(410px, calc(100vw - 32px));
+  height: min(650px, calc(100vh - 40px));
+  height: min(650px, calc(100dvh - 40px));
+
+  min-height: 440px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(110, 229, 222, .28);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(43, 197, 190, .14),
+      transparent 38%
+    ),
+    linear-gradient(
+      160deg,
+      var(--rsa-panel-2) 0%,
+      #061b30 54%,
+      #041526 100%
+    );
+
+  box-shadow: var(--rsa-shadow);
+
+  transform-origin: bottom right;
+
+  animation: rsa-panel-in .28s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes rsa-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#red-sea-assistant .rsa-top-glow {
+  position: absolute;
+  z-index: 0;
+
+  top: -90px;
+  left: 25%;
+
+  width: 230px;
+  height: 140px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(closest-side, rgba(46, 220, 206, .18), transparent);
+
+  filter: none;
+  pointer-events: none;
+}
+
+#red-sea-assistant .rsa-header,
+#red-sea-assistant .rsa-presence,
+#red-sea-assistant .rsa-messages,
+#red-sea-assistant .rsa-composer-area {
+  position: relative;
+  z-index: 1;
+}
+
+/* HEADER */
+
+#red-sea-assistant .rsa-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  /* الموقع عنده قاعدة عامة على header بتكسر الشكل */
+  min-height: 0;
+  text-align: start;
+
+  padding: 17px 17px 14px;
+
+  border-bottom: 1px solid var(--rsa-line);
+
+  background: rgba(3, 19, 34, .34);
+}
+
+#red-sea-assistant .rsa-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+#red-sea-assistant .rsa-emblem {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 42px;
+  height: 42px;
+
+  border: 1px solid rgba(101, 244, 225, .6);
+  border-radius: var(--rsa-radius);
+
+  color: #062b3b;
+
+  background: linear-gradient(
+    145deg,
+    #9cfff0,
+    #35cfc8
+  );
+
+  box-shadow: 0 0 22px rgba(53, 207, 200, .16);
+
+  font-size: 23px;
+}
+
+#red-sea-assistant .rsa-brand-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.05px;
+  white-space: nowrap;
+}
+
+#red-sea-assistant .rsa-brand-name b {
+  color: var(--rsa-accent);
+}
+
+#red-sea-assistant .rsa-tagline {
+  margin-top: 3px;
+  color: var(--rsa-muted);
+  font-size: 12px;
+}
+
+#red-sea-assistant .rsa-actions {
+  display: flex;
+  gap: 7px;
+}
+
+#red-sea-assistant .rsa-icon-btn {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--rsa-line);
+  border-radius: 11px;
+
+  color: #c9e9ef;
+  background: rgba(255,255,255,.045);
+
+  cursor: pointer;
+
+  font-size: 19px;
+
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+#red-sea-assistant .rsa-icon-btn:hover {
+  color: var(--rsa-accent);
+  border-color: rgba(69,229,210,.5);
+  background: rgba(69,229,210,.09);
+}
+
+/* STATUS */
+
+#red-sea-assistant .rsa-presence {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-height: 34px;
+  padding: 7px 18px;
+
+  color: #a9c6d2;
+  font-size: 11px;
+
+  border-bottom: 1px solid rgba(130, 222, 226, .08);
+}
+
+#red-sea-assistant .rsa-presence i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #55e6b1;
+
+  box-shadow: 0 0 10px rgba(85,230,177,.7);
+}
+
+#red-sea-assistant .rsa-page-context {
+  margin-inline-start: auto;
+
+  max-width: 48%;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  opacity: .75;
+}
+
+/* MESSAGES */
+
+#red-sea-assistant .rsa-messages {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  padding: 20px 16px 16px;
+
+  scroll-behavior: smooth;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(69,229,210,.35) transparent;
+}
+
+#red-sea-assistant .rsa-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+#red-sea-assistant .rsa-messages::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(69,229,210,.3);
+}
+
+/* WELCOME */
+
+#red-sea-assistant .rsa-welcome {
+  position: relative;
+
+  margin: 8px 1px 22px;
+  padding: 19px 17px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(69,229,210,.17);
+  border-radius: 17px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(24,91,112,.36),
+    rgba(8,40,65,.48)
+  );
+}
+
+#red-sea-assistant .rsa-welcome::after {
+  content: "✦";
+
+  position: absolute;
+
+  right: 15px;
+  bottom: -31px;
+
+  color: rgba(91,238,220,.08);
+  font-size: 110px;
+
+  pointer-events: none;
+}
+
+#red-sea-assistant[dir="rtl"] .rsa-welcome::after {
+  right: auto;
+  left: 15px;
+}
+
+#red-sea-assistant .rsa-welcome-eyebrow {
+  color: var(--rsa-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+#red-sea-assistant .rsa-welcome h3 {
+  position: relative;
+  z-index: 1;
+
+  margin: 9px 0 7px;
+
+  color: #f1ffff;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+#red-sea-assistant .rsa-welcome p {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+
+  color: #b8d1dc;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* MESSAGE ROWS */
+
+#red-sea-assistant .rsa-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin: 0 0 17px;
+
+  animation: rsa-message-in .2s ease both;
+}
+
+@keyframes rsa-message-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#red-sea-assistant .rsa-message-avatar {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 29px;
+
+  width: 29px;
+  height: 29px;
+
+  border: 1px solid rgba(69,229,210,.28);
+  border-radius: 10px;
+
+  color: var(--rsa-accent);
+  background: rgba(69,229,210,.09);
+
+  font-size: 10px;
+  font-weight: 800;
+}
+
+#red-sea-assistant .rsa-user .rsa-message-avatar {
+  color: #062b3a;
+  background: #5be5d5;
+}
+
+#red-sea-assistant .rsa-message-body {
+  min-width: 0;
+  max-width: calc(100% - 38px);
+}
+
+#red-sea-assistant .rsa-user .rsa-message-body {
+  text-align: end;
+}
+
+#red-sea-assistant .rsa-message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 0 2px 5px;
+}
+
+#red-sea-assistant .rsa-user .rsa-message-meta {
+  justify-content: flex-end;
+}
+
+#red-sea-assistant .rsa-message-name {
+  color: #c8e3e9;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#red-sea-assistant .rsa-message-time {
+  color: #7294a6;
+  font-size: 10px;
+}
+
+#red-sea-assistant .rsa-bubble {
+  padding: 10px 12px;
+
+  border: 1px solid rgba(133,198,211,.12);
+  border-radius: 4px 14px 14px 14px;
+
+  color: #e4f4f7;
+  background: rgba(16,53,79,.83);
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  /* كل فقاعة تتبع اتجاه لغتها */
+  unicode-bidi: plaintext;
+}
+
+#red-sea-assistant[dir="rtl"] .rsa-bubble {
+  border-radius: 14px 4px 14px 14px;
+}
+
+#red-sea-assistant .rsa-user .rsa-bubble {
+  border-color: rgba(69,229,210,.23);
+  border-radius: 14px 4px 14px 14px;
+
+  color: #052a36;
+
+  background: linear-gradient(
+    135deg,
+    var(--rsa-accent-soft),
+    #45d9d0
+  );
+
+  text-align: start;
+}
+
+#red-sea-assistant[dir="rtl"] .rsa-user .rsa-bubble {
+  border-radius: 4px 14px 14px 14px;
+}
+
+/* COPY BUTTON */
+
+#red-sea-assistant .rsa-message-tools {
+  margin: 5px 2px 0;
+}
+
+#red-sea-assistant .rsa-copy {
+  padding: 3px 0;
+
+  border: 0;
+
+  color: #83aebd;
+  background: transparent;
+
+  cursor: pointer;
+  font-size: 11px;
+}
+
+#red-sea-assistant .rsa-copy:hover {
+  color: var(--rsa-accent);
+}
+
+/* TYPING INDICATOR */
+
+#red-sea-assistant .rsa-typing-dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 2px;
+}
+
+#red-sea-assistant .rsa-typing-dots i {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--rsa-accent);
+
+  animation: rsa-dot 1s infinite ease-in-out;
+}
+
+#red-sea-assistant .rsa-typing-dots i:nth-child(2) {
+  animation-delay: .15s;
+}
+
+#red-sea-assistant .rsa-typing-dots i:nth-child(3) {
+  animation-delay: .3s;
+}
+
+@keyframes rsa-dot {
+  0%, 60%, 100% {
+    opacity: .35;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* COMPOSER */
+
+#red-sea-assistant .rsa-composer-area {
+  padding: 12px 14px 11px;
+
+  border-top: 1px solid var(--rsa-line);
+
+  background: rgba(3,17,30,.55);
+}
+
+#red-sea-assistant .rsa-suggestions-label {
+  margin: 0 0 7px;
+
+  color: #81a7b7;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+#red-sea-assistant[dir="rtl"] .rsa-suggestions-label {
+  letter-spacing: 0;
+}
+
+#red-sea-assistant .rsa-prompt-list {
+  display: flex;
+  gap: 6px;
+
+  margin-bottom: 11px;
+
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#red-sea-assistant .rsa-prompt-list::-webkit-scrollbar {
+  display: none;
+}
+
+#red-sea-assistant .rsa-prompt-list button {
+  flex: 0 0 auto;
+
+  max-width: 200px;
+
+  padding: 7px 11px;
+
+  border: 1px solid rgba(69,229,210,.2);
+  border-radius: 999px;
+
+  color: #bce6e7;
+  background: rgba(69,229,210,.055);
+
+  cursor: pointer;
+  font-size: 12px;
+
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+#red-sea-assistant .rsa-prompt-list button:hover {
+  border-color: var(--rsa-accent);
+  color: #eaffff;
+  background: rgba(69,229,210,.13);
+}
+
+#red-sea-assistant .rsa-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  padding: 7px 7px 7px 12px;
+
+  border: 1px solid rgba(111,202,211,.23);
+  border-radius: 15px;
+
+  background: rgba(12,42,65,.92);
+
+  transition:
+    border-color .2s,
+    box-shadow .2s;
+}
+
+#red-sea-assistant .rsa-form:focus-within {
+  border-color: rgba(69,229,210,.72);
+  box-shadow: 0 0 0 3px rgba(69,229,210,.22);
+}
+
+#red-sea-assistant .rsa-input {
+  flex: 1;
+  width: 100%;
+
+  min-height: 36px;
+  max-height: 112px;
+
+  resize: none;
+
+  padding: 8px 2px;
+
+  border: 0;
+  outline: 0;
+
+  color: #efffff;
+  background: transparent;
+
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#red-sea-assistant .rsa-input::placeholder {
+  color: #8aa9b8;
+}
+
+#red-sea-assistant .rsa-input:disabled {
+  opacity: .6;
+}
+
+/* SEND BUTTON */
+
+#red-sea-assistant .rsa-send {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 36px;
+
+  width: 36px;
+  height: 36px;
+
+  border: 0;
+  border-radius: 11px;
+
+  color: var(--rsa-on-accent);
+
+  background: linear-gradient(
+    145deg,
+    #9bfff0,
+    #38d7ce
+  );
+
+  box-shadow: 0 4px 14px rgba(52,216,205,.17);
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition: transform .2s ease, filter .2s ease;
+}
+
+#red-sea-assistant[dir="rtl"] .rsa-send span {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #red-sea-assistant .rsa-send:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+  }
+}
+
+#red-sea-assistant .rsa-send:active {
+  transform: scale(.96);
+}
+
+#red-sea-assistant .rsa-send:disabled {
+  opacity: .45;
+  cursor: wait;
+  transform: none;
+}
+
+/* FOOTER */
+
+#red-sea-assistant .rsa-bottom-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+
+  margin-top: 8px;
+
+  color: #8aa9b8;
+  font-size: 10px;
+}
+
+#red-sea-assistant .rsa-disclaimer {
+  max-width: 78%;
+}
+
+#red-sea-assistant .rsa-powered {
+  flex: 0 0 auto;
+
+  color: #7fb6b6;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+
+  white-space: nowrap;
+}
+
+/* LOADING + GAMES */
+
+#red-sea-assistant.rsa-is-loading .rsa-presence i {
+  background: #f0ca72;
+  box-shadow: 0 0 10px rgba(240,202,114,.55);
+}
+
+#red-sea-assistant.rsa-game-active {
+  display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+
+  #red-sea-assistant {
+    inset: auto 12px 12px auto;
+  }
+
+  #red-sea-assistant .rsa-launcher {
+    min-width: 0;
+    padding: 10px 13px 10px 10px;
+    gap: 9px;
+  }
+
+  #red-sea-assistant .rsa-launcher-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  #red-sea-assistant .rsa-panel {
+    position: fixed;
+
+    inset: auto 8px 8px 8px;
+
+    width: auto;
+
+    height: min(
+      min(690px, calc(100vh - 16px)),
+      92vh
+    );
+
+    height: min(
+      min(690px, calc(100dvh - 16px)),
+      92dvh
+    );
+
+    min-height: min(440px, calc(100dvh - 16px));
+
+    border-radius: 19px;
+  }
+
+  #red-sea-assistant .rsa-header {
+    padding: 13px 13px 11px;
+  }
+
+  #red-sea-assistant .rsa-messages {
+    padding: 15px 12px;
+  }
+
+  #red-sea-assistant .rsa-composer-area {
+    padding: 10px 11px 9px;
+  }
+
+  #red-sea-assistant .rsa-welcome h3 {
+    font-size: 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #red-sea-assistant *,
+  #red-sea-assistant *::before,
+  #red-sea-assistant *::after {
+
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================================
+   RTL + POLISH (reviewed)
+   ========================================================= */
+
+/* السمة لازم تغيّر الاتجاه فعلاً، مش بس الألوان */
+#red-sea-assistant[dir="rtl"] {
+  direction: rtl;
+}
+
+/* letter-spacing بيكسر توصيل الحروف العربية */
+#red-sea-assistant[dir="rtl"] .rsa-brand-name,
+#red-sea-assistant[dir="rtl"] .rsa-launcher-copy strong,
+#red-sea-assistant[dir="rtl"] .rsa-launcher-copy small,
+#red-sea-assistant[dir="rtl"] .rsa-suggestions-label,
+#red-sea-assistant[dir="rtl"] .rsa-welcome-eyebrow,
+#red-sea-assistant[dir="rtl"] .rsa-powered {
+  letter-spacing: 0;
+}
+
+/* على الموبايل: إنبت 16px عشان سفاري على iOS ميعملش زوم */
+@media (max-width: 520px) {
+  #red-sea-assistant .rsa-input {
+    font-size: 16px;
+  }
+
+  #red-sea-assistant .rsa-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+}
